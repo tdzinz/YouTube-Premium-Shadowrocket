@@ -37,6 +37,8 @@ Module của repo này:
 
 ## Cài đặt
 
+> Nếu đang cài module YouTube/NMS cũ, hãy tắt hoặc xoá trước để tránh trùng Rule/Script/MITM.
+
 1. Thêm module bằng raw link ở trên và bật nó.
 2. Trong **Cấu hình → HTTPS Decryption**, bật giải mã HTTPS; tạo CA riêng nếu chưa có và cài + tin cậy nó trong iOS.
 3. Chọn Global Routing = **Config**.
