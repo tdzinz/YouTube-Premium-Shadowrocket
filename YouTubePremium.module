@@ -1,21 +1,28 @@
 # =========================================
 # YouTube Premium - Shadowrocket
 # Bản self-host bởi tdzinz
-# Ngày cập nhật: 2026-12-18
-# Script gốc: Maasea/sgmodule (Apache-2.0) - xem LICENSE/NOTICE.md
+# Ngày cập nhật: 2026-12-19
+# Script gốc: Siu-Leung/surge-youtube-enhance (fork của Maasea/sgmodule, Apache-2.0)
+# Xem LICENSE và NOTICE.md
 # =========================================
 #!name=YouTube Premium
-#!desc=Chặn quảng cáo YouTube, PiP, phát nền và dịch phụ đề. Cần bật HTTPS Decryption với CA riêng của bạn.
+#!desc=Chặn quảng cáo YouTube, PiP, phát nền khi tắt màn hình, 4x speed và Auto HD. Cần bật HTTPS Decryption với CA riêng của bạn.
 #!author=tdzinz
-#!date=2026-12-18
-#!arguments=captionLang:off, blockUpload:true, blockImmersive:true, blockShorts:false, debug:false
-#!arguments-desc=captionLang: mã ngôn ngữ Google Translate cho phụ đề (off = tắt)\nblockUpload: ẩn nút Upload\nblockImmersive: ẩn nút chọn đoạn\nblockShorts: ẩn Shorts\ndebug: bật log gỡ lỗi
+#!date=2026-12-19
+#!version=2.0
+#!arguments=blockUpload:true, blockShorts:false, blockGames:true, blockVerticalLive:false, jumpAhead:true, autoHd:true
+#!arguments-desc=blockUpload: ẩn nút Upload\nblockShorts: ẩn Shorts\nblockGames: ẩn tab Playables (game)\nblockVerticalLive: ẩn gợi ý livestream dọc\njumpAhead: mở khoá Jump Ahead\nautoHd: ép chất lượng video cao nhất
 [Rule]
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
 [Map Local]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
 [Script]
-youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.response.js, argument="{"captionLang":"{{{captionLang}}}","blockUpload":{{{blockUpload}}},"blockImmersive":{{{blockImmersive}}},"blockShorts":{{{blockShorts}}},"debug":{{{debug}}}}"
+youtube.ad-break = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.request.js?v=2.0
+youtube.log-event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.request.js?v=2.0
+youtube.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.request.js?v=2.0
+youtube.auto-hd = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.request.js?v=2.0, argument="{"autoHd":{{{autoHd}}}}"
+youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config)(?:\?.*)?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.response.js?v=2.0, argument="{"blockUpload":{{{blockUpload}}},"blockShorts":{{{blockShorts}}},"blockGames":{{{blockGames}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"autoHd":{{{autoHd}}}}"
+youtube.ump = type=http-response, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/tdzinz/YouTube-Premium-Shadowrocket/refs/heads/main/scripts/youtube.response.js?v=2.0, argument="{"blockGames":{{{blockGames}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"autoHd":{{{autoHd}}}}"
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
