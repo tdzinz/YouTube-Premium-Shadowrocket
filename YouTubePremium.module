@@ -9,7 +9,7 @@
 #!name=YouTube Premium
 #!desc=Chặn quảng cáo YouTube, PiP, phát nền và dịch phụ đề. Cần bật HTTPS Decryption với CA riêng của bạn.
 #!author=tdzinz
-#!version=1.1
+#!version=1.2
 #!date=2026-12-19
 #!arguments=captionLang:off, blockUpload:true, blockImmersive:true, blockShorts:false, debug:false
 #!arguments-desc=captionLang: mã ngôn ngữ Google Translate cho phụ đề (off = tắt)\nblockUpload: ẩn nút Upload\nblockImmersive: ẩn nút chọn đoạn\nblockShorts: ẩn Shorts\ndebug: bật log gỡ lỗi

@@ -22,6 +22,7 @@ Bản trước chỉ có `youtube.response.js` của Maasea nên có thể lọt
 - `youtube.request.js` — request handler cho `initplayback` (UMP, qua worker `init-stream.maasea.workers.dev`) và `log_event`.
 - Bỏ `[Map Local]` initplayback `&oad` cũ để tránh chồng với request script.
 - Giữ `[Rule]` chặn QUIC cho `googlevideo.com` / `youtubei.googleapis.com` để buộc đi qua TCP/MITM.
+- **Bản 1.2:** `youtube.response.js` thêm field protobuf `playabilityStatus.playableInBackground = true` (bên cạnh `backgroundPlayerRender`) giống cách các script YouTube mới đang làm để mở khóa phát trong nền.
 
 > Sau khi cập nhật, **xóa module YouTube cũ** rồi thêm lại bằng link trên để nhận đủ 3 script entry mới.
 
@@ -45,7 +46,7 @@ Module của repo này:
 2. Trong **Cấu hình → HTTPS Decryption**, bật giải mã HTTPS; tạo CA riêng nếu chưa có và cài + tin cậy nó trong iOS.
 3. Chọn Global Routing = **Config**.
 4. Tắt hẳn YouTube rồi mở lại.
-5. Vào YouTube → **Cài đặt** → **Phát trong nền và tải xuống** → **Phát trong nền** → **Luôn bật**.
+5. Thử phát video rồi khóa màn hình. Nếu vẫn dừng: vào YouTube → **Cài đặt** → **Phát trong nền và tải xuống** → **Phát trong nền** → **Luôn bật**.
 6. Nếu muốn cửa sổ nổi: **Cài đặt → Chung → Hình trong hình** → bật.
 
 ## Tham số
